@@ -1,6 +1,8 @@
 # Interview.AI Co-Pilot
 
-An AI-driven platform that helps candidates prepare for technical interviews through personalized planning, realistic mock simulations, and actionable feedback.
+A web workspace for coding practice, a study roadmap, and self-guided mock interview preparation.
+
+> **Current MVP:** The app includes four curated JavaScript challenges with local tests, a lazy-loaded 100-problem Codeforces metadata catalog, JavaScript/Python/Java/C++ local drafts, roadmap progress, and self-guided mock sessions with optional private role/company/resume/project/JD context. Quick rounds and 45/60/90-minute agendas use deterministic local templates—not AI coaching, verified company questions, or outcome guarantees. Sections 1–6 and 14–17 below retain the original product proposal and future plans; they are not current capabilities or measured results. See [PRODUCT.md](PRODUCT.md) for confirmed scope and [DESIGN.md](DESIGN.md) for the shipped interface.
 
 ## Table of Contents
 - [1. Problem Statement](#1-problem-statement)
@@ -246,44 +248,54 @@ S3_ACCESS_KEY_ID=...
 S3_SECRET_ACCESS_KEY=...
 ```
 
-### Run Locally (target workflow)
+### Run Locally
 
 ```bash
-# 1) Install dependencies (workspace)
-npm install
-
-# 2) Start web
-npm run dev:web
-
-# 3) Start API
-npm run dev:api
-
-# 4) Start realtime service
-npm run dev:realtime
+# Terminal 1: start the API
+cd backend-api
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
+
+```bash
+# Terminal 2: start the web app; /api requests proxy to the API above
+cd frontend-web
+npm install
+npm run dev
+```
+
+The API creates an ignored SQLite database at `backend-api/data/auth.sqlite3`. For production, serve the frontend and API over HTTPS, set `AUTH_COOKIE_SECURE=true`, and configure `AUTH_ALLOWED_ORIGINS` for the frontend's exact origin when needed. The session cookie is same-site; keep separately hosted frontend/API origins on the same site. Guest preparation works when the API is unavailable.
 
 ## 12. Usage Guide
 
-1. Create account and complete onboarding.
-2. Upload resume and optionally add a target JD.
-3. Generate your personalized interview blueprint.
-4. Start a mock interview (coding/technical/behavioral).
-5. Complete session and review feedback dashboard.
-6. Start recommended practice tasks and track progress.
+1. Use the guest workspace or optionally create an account with an account ID and password in Profile. Authentication does not sync practice data across devices.
+2. Choose one of four curated coding problems or browse 100 Codeforces problems. The Codeforces catalog contains metadata and official statement links only. Edit JavaScript, Python, Java, or C++ drafts; only curated JavaScript drafts can run in the sandbox, while other code can be copied locally.
+3. Optionally set your target role, experience, interview timeline, weekly study time, and focus/comfort topics in your local profile. Follow the eight-step roadmap of coding and interview skills, review each recommendation reason, and mark topics as you explore them. Non-coding steps open their matching mock round.
+4. Choose a role- and topic-aware self-guided mock round. Optionally add a company, resume context, project links, or job description for transparent local prompt tailoring; run a quick rehearsal or a 45-, 60-, or 90-minute multi-round agenda and save per-round answers and a reflection.
+5. Review your saved problems, roadmap steps, and mock sessions in Progress.
+
+### Free APIs and privacy
+
+The web MVP works without paid API keys. The study roadmap makes one read-only request to the public [DEV Community API](https://developers.forem.com/api) for recent interview articles. It sends only a fixed topic and page-size query, never profile details, answers, or code. Public API availability and rate limits can change; when the feed fails, the app explains the fallback and shows curated links instead.
+
+The four curated coding challenges run JavaScript tests in a sandboxed browser frame with network access disabled. Codeforces adds exactly 100 public metadata records and official statement links; its bounded, lazy request does not include candidate code or profile data, and a cached catalog is used when available. JavaScript, Python, Java, and C++ drafts are stored separately per problem in browser local storage, but this preview executes only the curated JavaScript tests. Profile preferences, company notes, resume text, project links, job descriptions, answers, and reflections stay in local storage and are removed by Clear local practice data. Plain-text resume import is limited to `.txt`/`.md` files and processed in the browser. Mock prompt tailoring uses deterministic local rules and is not AI coaching or verified company interview intelligence. The optional public DEV.to feed receives only a fixed public reading request. Account sign-in is optional; the API stores a salted password hash and account record, while practice data remains browser-local and is not uploaded or synchronized.
 
 ## 13. MVP Scope
 
 Included:
-- Auth + onboarding
-- Resume/JD ingestion
-- Blueprint generation
-- Mock interview (text + optional voice)
-- Coding round with execution
-- Feedback dashboard
-- Basic practice hub
-- Freemium limits
+- Guest-first coding practice with four curated local JavaScript challenges plus 100 Codeforces metadata-only problems, language templates, separate local drafts, and a JavaScript-only sandbox runner
+- An eight-step coding and interview-skills roadmap with transparent profile/progress-based ordering, a public no-key reading feed, and curated fallback links
+- Self-guided mock interview prompts personalized by local role, experience, topic, and optional company/resume/project/JD context; quick rounds and 45/60/90-minute multi-round sessions with saved answers and private reflection
+- An optional, editable preparation profile with browser-local preferences
+- Browser-local progress tracking and clear-data controls
 
 Deferred:
+- Cloud sync; account sign-in does not upload practice data or synchronize it across devices
+- AI-generated blueprints, interviews, scoring, and feedback analytics
+- Voice interviews, automated scoring, and feedback analytics
 - Advanced proctoring
 - Global leaderboards and contest ecosystem
 - Full LinkedIn/GitHub deep analytics at scale

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T11:31:57.786+05:30",
+  "title": "Design System: InterviewAI Co-Pilot",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "status-ring",
+        "value": "0 0 0 3px rgba(131, 216, 178, 0.1)",
+        "purpose": "Small mint status indicators."
+      },
+      {
+        "name": "selected-row",
+        "value": "inset 2px 0 #65ced0",
+        "purpose": "Marks the selected coding challenge."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "150ms ease",
+        "purpose": "Button color, border, and one-pixel hover lift."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion",
+        "purpose": "Global stylesheet disables nonessential animation and smooth scrolling."
+      }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1120px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "mobile", "value": "650px" },
+      { "name": "compact", "value": "380px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action for running or starting a practice task.",
+      "html": "<button class=\"ds-primary\">Run tests</button>",
+      "css": ".ds-primary { min-height: 40px; padding: 0 15px; border: 1px solid #39808a; border-radius: 7px; background: #1b5960; color: #f1ffff; font: 650 11px Aptos, 'Segoe UI Variable', 'Segoe UI', sans-serif; transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease; } .ds-primary:hover { border-color: #53aab2; background: #216b72; transform: translateY(-1px); } .ds-primary:focus-visible { outline: 2px solid #6edbc8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Light action",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "High-contrast next-step action within the feature panel.",
+      "html": "<button class=\"ds-light\">Begin practice</button>",
+      "css": ".ds-light { min-height: 40px; padding: 0 15px; border: 1px solid #c9f4e8; border-radius: 7px; background: #cbf4e8; color: #102421; font: 650 11px Aptos, 'Segoe UI Variable', 'Segoe UI', sans-serif; transition: background 150ms ease, transform 150ms ease; } .ds-light:hover { background: #e2fff5; transform: translateY(-1px); } .ds-light:focus-visible { outline: 2px solid #6edbc8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Practice panel",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat bordered container for problem details and supporting tasks.",
+      "html": "<section class=\"ds-panel\">Practice details</section>",
+      "css": ".ds-panel { overflow: hidden; border: 1px solid #252e36; border-radius: 10px; background: #10151a; color: #edf2f5; }"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Compact search control used to find a coding challenge.",
+      "html": "<label class=\"ds-search\"><span aria-hidden=\"true\">⌕</span><input type=\"search\" placeholder=\"Find a problem or topic\" /></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 0 11px; border: 1px solid #303a41; border-radius: 7px; background: #10161b; color: #84939a; } .ds-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #e6ecef; font: 11px Aptos, 'Segoe UI Variable', 'Segoe UI', sans-serif; } .ds-search input:focus-visible { outline: 2px solid #6edbc8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Selected filter chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Shows the active difficulty filter.",
+      "html": "<button class=\"ds-chip ds-selected\" aria-pressed=\"true\">Easy</button>",
+      "css": ".ds-chip { min-height: 31px; padding: 0 11px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #a0adb3; font: 10px Aptos, 'Segoe UI Variable', 'Segoe UI', sans-serif; } .ds-chip:hover { color: #eef4f5; } .ds-chip.ds-selected { border-color: #3b6569; background: #173033; color: #b7eeea; } .ds-chip:focus-visible { outline: 2px solid #6edbc8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Active navigation item",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Marks the current workspace view in the desktop rail or mobile bar.",
+      "html": "<button class=\"ds-nav ds-active\"><span aria-hidden=\"true\">⌂</span><span>Overview</span></button>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 12px; min-height: 43px; padding: 0 11px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #9aa8b0; font: 550 12px Aptos, 'Segoe UI Variable', 'Segoe UI', sans-serif; text-align: left; } .ds-nav:hover { border-color: #26363b; background: #121b1e; color: #edf2f5; } .ds-nav.ds-active { border-color: #28474a; background: #152326; color: #d9f6f2; } .ds-nav:focus-visible { outline: 2px solid #6edbc8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Code editor",
+      "kind": "input",
+      "refersTo": "code-editor",
+      "description": "Resizable local JavaScript solution textarea.",
+      "html": "<textarea class=\"ds-code\" spellcheck=\"false\" aria-label=\"JavaScript solution editor\">function solve(input) {}</textarea>",
+      "css": ".ds-code { display: block; width: 100%; min-height: 210px; padding: 15px; resize: vertical; border: 1px solid #2c393f; border-radius: 7px; background: #090e12; color: #d0e7e2; font: 11px/1.65 ui-monospace, 'Cascadia Code', Consolas, monospace; tab-size: 2; } .ds-code:focus { border-color: #4c9e9c; } .ds-code:focus-visible { outline: 2px solid #6edbc8; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Graphite Practice Console",
+    "overview": "The current frontend is a compact dark workspace. Persistent navigation and a restrained top bar frame task-focused views; cards, short labels, and direct controls carry the coding, roadmap, and mock-practice flows. This is a description of the implementation, not a separate brand promise.",
+    "keyCharacteristics": [
+      "Graphite surfaces with thin borders rather than elevated panels.",
+      "Cyan indicates focus and primary interaction; mint marks positive progress.",
+      "Compact sans-serif UI paired with monospace code fields."
+    ],
+    "rules": [
+      {
+        "name": "The State-Color Rule",
+        "body": "Cyan, mint, amber, and red communicate interaction or status; keep large surfaces neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat-Surface Rule",
+        "body": "Use surface tone and border before adding elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the existing graphite layers and thin borders for structural separation.",
+      "Do reserve cyan and mint accents for active, focused, or positive states.",
+      "Do keep code and inline examples in the existing monospace stack."
+    ],
+    "donts": [
+      "Don't add heavy card shadows; the interface is flat at rest.",
+      "Don't use color as the only way to distinguish a test result or selected control.",
+      "Don't replace the compact task UI with a large marketing-style hero."
+    ]
+  }
+}

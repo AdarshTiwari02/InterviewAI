@@ -1,51 +1,82 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json", ...(options?.headers || {}) },
-    ...options,
-  });
+export class ApiError extends Error {
+  readonly status: number;
 
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text || `Request failed: ${res.status}`);
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
   }
-
-  return res.json() as Promise<T>;
 }
 
-export type SignupPayload = {
-  email: string;
-  password: string;
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...options,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+  let body: unknown;
+  try {
+    body = await response.json();
+  } catch {
+    throw new ApiError(`The account service returned an invalid response (${response.status}).`, response.status);
+  }
+  if (!response.ok) {
+    const detail =
+      typeof body === "object" &&
+      body !== null &&
+      "detail" in body &&
+      typeof body.detail === "string"
+        ? body.detail
+        : `Request failed (${response.status}).`;
+    throw new ApiError(detail, response.status);
+  }
+  return body as T;
+}
+
+export type AuthUser = {
+  user_id: string;
+  login_id: string;
   full_name: string;
+};
+
+export type SignupPayload = {
+  login_id: string;
+  password: string;
+  full_name?: string;
 };
 
 export type LoginPayload = {
-  email: string;
+  login_id: string;
   password: string;
-};
-
-export type AuthResponse = {
-  user_id: string;
-  email: string;
-  full_name: string;
-  access_token: string;
-  token_type: "bearer";
 };
 
 export const api = {
   signup: (payload: SignupPayload) =>
-    request<AuthResponse>("/auth/signup", {
+    request<AuthUser>("/auth/signup", {
       method: "POST",
       body: JSON.stringify(payload),
     }),
 
   login: (payload: LoginPayload) =>
-    request<AuthResponse>("/auth/login", {
+    request<AuthUser>("/auth/login", {
       method: "POST",
       body: JSON.stringify(payload),
     }),
+
+  me: () => request<AuthUser>("/auth/me"),
+
+  logout: () =>
+    request<{ ok: boolean }>("/auth/logout", {
+      method: "POST",
+    }),
 };
+
 export type ExperienceLevel =
   | "student_intern"
   | "fresher"

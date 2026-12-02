@@ -1,5 +1,9 @@
 # Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
 backend-api/.venv/
+backend-api/data/
 ai-worker/.venv/
 
 # Node
